@@ -40,7 +40,43 @@ public class CheckoutServiceTests
     }
 
     // 2) Assert.Throws при отрицателна сума
+    [Test]
+    public void IsFreeDelivery_NegativeAmount_ThrowsException()
+    {
+        var discountMock = new Mock<IDiscountService>();
+        var checkout = new CheckoutService(discountMock.Object);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => checkout.IsFreeDelivery(-1m));
+
+    }
+
     // 3) Setup / Returns + Assert.That за промокод SAVE10
+
+    [Test]
+    public void CalculateFinalPrice_ValidPromoCode_ReturnsDiscountedPrice()
+    {
+        var discountMock = new Mock<IDiscountService>();
+
+        discountMock.Setup(discountMock => discountMock.GetDiscount("SAVE10")).Returns(10m);
+
+        var checkout = new CheckoutService(discountMock.Object);
+
+        decimal result = checkout.CalculateFinalPrice(80m, "SAVE10");
+
+        Assert.That(result, Is.EqualTo(70m));
+
+
+        
+    }
+
+
     // 4) Verify / Times.Once за SAVE10
+
+
+
+
     // 5) Verify / Times.Never за празен промокод
+
+
+
 }
