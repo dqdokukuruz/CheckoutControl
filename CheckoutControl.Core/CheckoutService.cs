@@ -16,7 +16,7 @@ public class CheckoutService
         if (amount < 0m)
             throw new ArgumentOutOfRangeException();
 
-        return amount > 100m;
+        return amount >= 100m;
     }
 
     // При празен или само от интервали промокод няма отстъпка
