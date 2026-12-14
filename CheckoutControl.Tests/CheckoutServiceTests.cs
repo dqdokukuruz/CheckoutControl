@@ -65,13 +65,11 @@ public class CheckoutServiceTests
 
         Assert.That(result, Is.EqualTo(70m));
 
+        // 4) Verify / Times.Once за SAVE10
 
-        
+        discountMock.Verify(discountMock => discountMock.GetDiscount("SAVE10"), Times.Once());
+
     }
-
-
-    // 4) Verify / Times.Once за SAVE10
-
 
 
 
